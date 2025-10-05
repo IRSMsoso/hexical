@@ -59,7 +59,6 @@ object HexicalNetworking {
 				return@registerGlobalReceiver
 			EvokeState.active[player.uuid] = true
 			EvokeState.duration[player.uuid] = HexicalMain.EVOKE_DURATION
-			player.world.playSound(null, player.x, player.y, player.z, HexicalSounds.EVOKING_MURMUR, SoundCategory.PLAYERS, 1f, 1f)
 			for (otherPlayer in server.playerManager.playerList) {
 				val packet = PacketByteBufs.create()
 				packet.writeUuid(player.uuid)
@@ -82,16 +81,10 @@ object HexicalNetworking {
 	fun clientInit() {
 		ClientPlayNetworking.registerGlobalReceiver(START_EVOKE_CHANNEL) { client, _, packet, _ ->
 			val uuid = packet.readUuid()
-			val player = client.world!!.getPlayerByUuid(uuid) ?: return@registerGlobalReceiver
-			val container = (player as PlayerAnimations).hexicalModAnimations()
-			container.setAnimation(KeyframeAnimationPlayer(PlayerAnimationRegistry.getAnimation(HexicalMain.id("cast_loop"))!!))
 			EvokeState.active[uuid] = true
 		}
 		ClientPlayNetworking.registerGlobalReceiver(END_EVOKING_CHANNEL) { client, _, packet, _ ->
 			val uuid = packet.readUuid()
-			val player = client.world!!.getPlayerByUuid(uuid) ?: return@registerGlobalReceiver
-			val container = (player as PlayerAnimations).hexicalModAnimations()
-			container.setAnimation(KeyframeAnimationPlayer(PlayerAnimationRegistry.getAnimation(HexicalMain.id("cast_end"))!!))
 			EvokeState.active[uuid] = false
 		}
 	}

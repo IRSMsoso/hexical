@@ -6,7 +6,6 @@ import net.minecraft.registry.Registry
 import net.minecraft.sound.SoundEvent
 
 object HexicalSounds {
-	lateinit var EVOKING_MURMUR: SoundEvent
 	lateinit var EVOKING_CAST: SoundEvent
 	lateinit var LAMP_ACTIVATE: SoundEvent
 	lateinit var LAMP_DEACTIVATE: SoundEvent
@@ -17,7 +16,6 @@ object HexicalSounds {
 
 	@JvmStatic
 	fun init() {
-		EVOKING_MURMUR = register("evoking_murmur")
 		EVOKING_CAST = register("evoking_casts")
 		LAMP_ACTIVATE = register("lamp_activate")
 		LAMP_DEACTIVATE = register("lamp_deactivate")
